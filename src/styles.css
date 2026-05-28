@@ -1,0 +1,236 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: transparent;
+  color: #e0e0e0;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ── Title bar ── */
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 12px;
+  -webkit-app-region: drag;
+  background: rgba(30, 30, 30, 0.95);
+  border-radius: 12px 12px 0 0;
+}
+
+.titlebar-text {
+  font-size: 13px;
+  color: #999;
+}
+
+.titlebar-actions {
+  -webkit-app-region: no-drag;
+  display: flex;
+  gap: 6px;
+}
+
+.titlebar-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: #888;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.titlebar-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+#btn-close:hover { background: #e74c3c; color: #fff; }
+
+/* ── Container ── */
+.container {
+  background: rgba(30, 30, 30, 0.95);
+  height: calc(100vh - 36px);
+  border-radius: 0 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 24px 24px;
+}
+
+/* ── Phase label ── */
+.phase-label {
+  font-size: 18px;
+  font-weight: 600;
+  color: #e74c3c;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+/* ── Timer ring ── */
+.timer-ring {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin-bottom: 16px;
+}
+
+.ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+
+.ring-bg {
+  fill: none;
+  stroke: #3a3a3a;
+  stroke-width: 6;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: #e74c3c;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 553.1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+.timer-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.timer-time {
+  display: block;
+  font-size: 52px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-state {
+  display: block;
+  font-size: 13px;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* ── Controls ── */
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn:active { transform: scale(0.96); }
+
+.btn-primary {
+  padding: 10px 36px;
+  background: #e74c3c;
+  color: #fff;
+}
+
+.btn-primary:hover { background: #c0392b; }
+.btn-primary.running { background: #f39c12; }
+.btn-primary.running:hover { background: #e67e22; }
+
+.btn-secondary {
+  padding: 10px 24px;
+  background: #3a3a3a;
+  color: #ccc;
+}
+
+.btn-secondary:hover { background: #4a4a4a; }
+
+.btn-small {
+  padding: 6px 16px;
+  font-size: 12px;
+  margin-top: 6px;
+  width: 100%;
+}
+
+/* ── Stats ── */
+.stats-row {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 12px;
+}
+
+.stat {
+  font-size: 14px;
+  color: #999;
+}
+
+/* ── Settings ── */
+.settings-toggle {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+
+.settings-toggle:hover { color: #999; background: rgba(255,255,255,0.05); }
+
+.settings-panel {
+  display: none;
+  width: 100%;
+  max-width: 280px;
+  margin-top: 8px;
+  padding: 12px 16px;
+  background: #252525;
+  border-radius: 8px;
+}
+
+.settings-panel.open { display: block; }
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.setting-row label {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.setting-row input {
+  width: 60px;
+  padding: 4px 8px;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background: #1a1a1a;
+  color: #e0e0e0;
+  font-size: 13px;
+  text-align: center;
+}
+
+.setting-row input:focus { outline: none; border-color: #e74c3c; }
+
+/* ── Status bar ── */
+.status-bar {
+  margin-top: auto;
+  font-size: 11px;
+  color: #555;
+}

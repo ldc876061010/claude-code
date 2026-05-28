@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍅 番茄钟</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Title bar -->
+  <div class="titlebar" id="titlebar">
+    <span class="titlebar-text">🍅 番茄钟</span>
+  </div>
+
+  <!-- Main content -->
+  <div class="container">
+    <!-- Phase label -->
+    <div class="phase-label" id="phaseLabel">专注</div>
+
+    <!-- Timer circle -->
+    <div class="timer-ring">
+      <svg viewBox="0 0 200 200" class="ring-svg">
+        <circle cx="100" cy="100" r="88" class="ring-bg" />
+        <circle cx="100" cy="100" r="88" class="ring-progress" id="ringProgress" />
+      </svg>
+      <div class="timer-display">
+        <span class="timer-time" id="timerDisplay">25:00</span>
+        <span class="timer-state" id="timerState">就绪</span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn-primary" id="btnStart">开始</button>
+      <button class="btn btn-secondary" id="btnReset">重置</button>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <span class="stat" id="pomodoroCount">🍅 0</span>
+      <span class="stat" id="todayStats">今日 0m</span>
+    </div>
+
+    <!-- Settings toggle -->
+    <button class="settings-toggle" id="settingsToggle">⚙ 设置</button>
+    <div class="settings-panel" id="settingsPanel">
+      <div class="setting-row">
+        <label>专注 (分)</label>
+        <input type="number" id="inputFocus" value="25" min="1" max="120" />
+      </div>
+      <div class="setting-row">
+        <label>短休息 (分)</label>
+        <input type="number" id="inputShortBreak" value="5" min="1" max="60" />
+      </div>
+      <div class="setting-row">
+        <label>长休息 (分)</label>
+        <input type="number" id="inputLongBreak" value="15" min="1" max="120" />
+      </div>
+      <div class="setting-row">
+        <label>每轮番茄数</label>
+        <input type="number" id="inputPomosPerRound" value="4" min="2" max="10" />
+      </div>
+      <button class="btn btn-secondary btn-small" id="btnSaveSettings">保存设置</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

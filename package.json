@@ -1,0 +1,8 @@
+{
+  "name": "tomato-clock",
+  "version": "1.0.0",
+  "description": "桌面番茄钟 - Pomodoro Timer",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
